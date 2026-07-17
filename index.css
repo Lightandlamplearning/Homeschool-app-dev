@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f1f4ea;
+  --card: #fbfcf7;
+  --pine: #2c4a36;
+  --moss: #7fa377;
+  --moss-soft: #dce8d6;
+  --gold: #d9a441;
+  --gold-soft: #f5e7c8;
+  --blue: #5e86a0;
+  --ink: #253128;
+  --ink-soft: #5f6e62;
+  --line: #d8dfcf;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Print: show only the report area */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
